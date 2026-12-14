@@ -116,7 +116,13 @@ class WorkoutList(Resource):
 class WorkoutDetail(Resource):
     method_decorators = [login_required]
 
-    def delete(self, workout_id):
+    def get(self, workout_id):
+        workout = Workout.query.filter_by(id=workout_id, user_id=session["user_id"]).first()
+        if not workout:
+            return {"error": "Workout not found."}, 404
+        return workout.to_dict(), 200
+
+    def patch(self, workout_id):
         workout = Workout.query.filter_by(id=workout_id, user_id=session["user_id"]).first()
         if not workout:
             return {"error": "Workout not found."}, 404
