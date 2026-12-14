@@ -13,7 +13,7 @@ app = Flask(__name__)
 
 # Signs the session cookie. Set SECRET_KEY in the environment for real use.
 app.secret_key = os.environ.get("SECRET_KEY", "dev-only-change-me")
-app.config["SQLALCHEMY_DATABASE_URI"] = "sqlite:///app.db"
+app.config["SQLALCHEMY_DATABASE_URI"] = os.environ.get("DATABASE_URL", "sqlite:///app.db")
 app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
 
 # Naming convention keeps SQLite migrations happy when constraints change.
